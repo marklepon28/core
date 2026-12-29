@@ -106,7 +106,6 @@ class DashboardController extends ApiControllerBase
                 ['id' => 'services', 'x' => 4, 'y' => 2, 'w' => '4'],
                 ['id' => 'traffic', 'x' => 8, 'y' => 1, 'w' => 4],
                 ['id' => 'cpu', 'x' => 0, 'y' => 1, 'w' => 2],
-                ['id' => 'announcements', 'x' => 2, 'y' => 2, 'w' => 2],
             ]
         ];
     }
