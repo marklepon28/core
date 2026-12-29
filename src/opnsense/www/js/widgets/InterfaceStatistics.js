@@ -105,7 +105,8 @@ export default class InterfaceStatistics extends BaseTableWidget {
 
         let sortedSet = {};
         let i = 0;
-        let colors = Chart.colorschemes.tableau.Classic10;
+        const palette = this._getChartPalette();
+        let colors = palette.series;
         for (const intf in data.interfaces) {
             const obj = data.interfaces[intf];
             this.labels.indexOf(obj.name) === -1 && this.labels.push(obj.name);
@@ -129,7 +130,8 @@ export default class InterfaceStatistics extends BaseTableWidget {
             label: 'statistics',
             data:  formattedData.data,
             backgroundColor: formattedData.colors,
-            hoverBackgroundColor: formattedData.colors.map((color) => this._setAlpha(color, 0.5)),
+            hoverBackgroundColor: formattedData.colors.map((color) => this._setAlpha(color, 0.65)),
+            borderColor: palette.surface,
             fill: true,
             borderWidth: 2,
             hoverOffset: 10,

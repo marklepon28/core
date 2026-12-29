@@ -256,9 +256,78 @@ class BaseWidget {
         return new Promise(resolve => setTimeout(resolve, ms));
     }
 
+    _getThemeColor(varName, fallback) {
+        const value = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+        return value || fallback;
+    }
+
+    _getChartPalette() {
+        const primary = this._getThemeColor('--heimdall-chart-primary', '#0891B2');
+        const primaryDeep = this._getThemeColor('--heimdall-chart-primary-deep', '#0E7490');
+        const secondary = this._getThemeColor('--heimdall-chart-secondary', '#D4AF37');
+        const track = this._getThemeColor('--heimdall-chart-track', '#E2E8F0');
+        const grid = this._getThemeColor('--heimdall-chart-grid', 'rgba(15, 23, 42, 0.08)');
+        const surface = this._getThemeColor('--heimdall-chart-surface', '#FFFFFF');
+        const cpuIntr = this._getThemeColor('--heimdall-chart-cpu-intr', '#3B82F6');
+        const cpuSys = this._getThemeColor('--heimdall-chart-cpu-sys', '#0E7490');
+        const pass = this._getThemeColor('--heimdall-chart-pass', '#10B981');
+        const block = this._getThemeColor('--heimdall-chart-block', '#EF4444');
+        const muted = this._getThemeColor('--heimdall-chart-muted', '#64748B');
+
+        return {
+            primary,
+            primaryDeep,
+            secondary,
+            track,
+            grid,
+            surface,
+            pass,
+            block,
+            muted,
+            cpuSeries: {
+                total: primary,
+                user: secondary,
+                sys: cpuSys,
+                intr: cpuIntr
+            },
+            series: [
+                primary,
+                secondary,
+                '#3B82F6',
+                pass,
+                '#6366F1',
+                '#EAB308',
+                '#0E7490',
+                block,
+                '#14B8A6',
+                muted
+            ],
+            firewallActions: {
+                block: block,
+                pass: pass,
+                rdr: primary,
+                nat: '#3B82F6',
+                binat: secondary,
+                default: muted
+            }
+        };
+    }
+
     _setAlpha(color, opacity) {
-        const op = Math.round(Math.min(Math.max(opacity || 1, 0), 1) * 255);
-        return color + op.toString(16).toUpperCase();
+        const alpha = Math.min(Math.max(Number(opacity ?? 1), 0), 1);
+        const value = String(color).trim();
+        const hexMatch = value.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+        if (hexMatch) {
+            let hex = hexMatch[1];
+            if (hex.length === 3) {
+                hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
+            }
+            const r = parseInt(hex.slice(0, 2), 16);
+            const g = parseInt(hex.slice(2, 4), 16);
+            const b = parseInt(hex.slice(4, 6), 16);
+            return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        }
+        return value;
     }
 
     _formatBits(value, decimals = 2) {

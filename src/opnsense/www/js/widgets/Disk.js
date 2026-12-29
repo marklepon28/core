@@ -48,8 +48,9 @@ export default class Disk extends BaseGaugeWidget {
     }
 
     async onMarkupRendered() {
+        const palette = this._getChartPalette();
         super.createGaugeChart({
-            colorMap: ['#D94F00', '#E5E5E5'],
+            colorMap: [palette.primary, palette.track],
             labels: [this.translations.used, this.translations.free],
             tooltipLabelCallback: (tooltipItem) => {
                 let pct = tooltipItem.dataset.pct[tooltipItem.dataIndex];
@@ -80,8 +81,8 @@ export default class Disk extends BaseGaugeWidget {
                     {
                         // used
                         data: [],
-                        backgroundColor: ['#D94F00'],
-                        hoverBackgroundColor: [this._setAlpha('#D94F00', 0.5)],
+                        backgroundColor: [palette.primary],
+                        hoverBackgroundColor: [this._setAlpha(palette.primary, 0.65)],
                         hoveroffset: 50,
                         fill: false,
                         descr: this.translations.used
@@ -89,8 +90,8 @@ export default class Disk extends BaseGaugeWidget {
                     {
                         // free
                         data: [],
-                        backgroundColor: ['#E5E5E5'],
-                        hoverBackgroundColor: [this._setAlpha('#E5E5E5', 0.5)],
+                        backgroundColor: [palette.track],
+                        hoverBackgroundColor: [this._setAlpha(palette.track, 0.65)],
                         hoveroffset: 50,
                         fill: false,
                         descr: this.translations.free

@@ -48,8 +48,9 @@ class BaseGaugeWidget extends BaseWidget {
     }
 
     createGaugeChart(options) {
+        const palette = this._getChartPalette();
         let _options = {
-            colorMap: ['#D94F00', '#E5E5E5'],
+            colorMap: [palette.primary, palette.track],
             labels: [],
             tooltipLabelCallback: (tooltipItem) => {
                 return `${tooltipItem.label}: ${tooltipItem.parsed}`;
@@ -71,7 +72,8 @@ class BaseGaugeWidget extends BaseWidget {
                     {
                         data: [],
                         backgroundColor: _options.colorMap,
-                        hoverBackgroundColor: _options.colorMap.map((color) => this._setAlpha(color, 0.5)),
+                        hoverBackgroundColor: _options.colorMap.map((color) => this._setAlpha(color, 0.65)),
+                        borderWidth: 0,
                         hoverOffset: 10,
                         fill: true
                     }

@@ -39,11 +39,11 @@ export default class Traffic extends BaseWidget {
     }
 
     _set_alpha(color, opacity) {
-        const op = Math.round(Math.min(Math.max(opacity || 1, 0), 1) * 255);
-        return color + op.toString(16).toUpperCase();
+        return this._setAlpha(color, opacity);
     }
 
     _chartConfig(dataset) {
+        const palette = this._getChartPalette();
         return {
             type: 'line',
             data: {
@@ -85,7 +85,11 @@ export default class Traffic extends BaseWidget {
                         },
                     },
                     y: {
+                        grid: {
+                            color: palette.grid
+                        },
                         ticks: {
+                            color: Chart.defaults.color,
                             callback: (value, index, values) => {
                                 return this._formatBits(value);
                             }
@@ -113,9 +117,7 @@ export default class Traffic extends BaseWidget {
                         frameRate: 30,
                         ttl: 30000
                     },
-                    colorschemes: {
-                        scheme: 'tableau.Classic10'
-                    }
+                    colorschemes: false
                 }
             },
         };
@@ -124,8 +126,12 @@ export default class Traffic extends BaseWidget {
     async _initialize(data) {
         const config = await this.getWidgetConfig();
         this.datasets = {inbytes: [], outbytes: []};
+        const palette = this._getChartPalette();
         for (const dir of ['inbytes', 'outbytes']) {
-            let colors = Chart.colorschemes.tableau.Classic10;
+            // Lead Traffic In with Cyan Blue and Traffic Out with Gold so both directions are distinct
+            let colors = dir === 'outbytes'
+                ? [palette.secondary, palette.primary, ...palette.series.slice(2)]
+                : palette.series;
             let i = 0;
             Object.keys(data.interfaces).forEach((intf) => {
                 let idx = i % colors.length;
@@ -134,7 +140,8 @@ export default class Traffic extends BaseWidget {
                     label: data.interfaces[intf].name,
                     hidden: !config.interfaces.includes(intf),
                     borderColor: colors[idx],
-                    backgroundColor: this._set_alpha(colors[idx], 0.5),
+                    backgroundColor: this._setAlpha(colors[idx], 0.22),
+                    borderWidth: 2,
                     pointHoverBackgroundColor: colors[idx],
                     pointHoverBorderColor: colors[idx],
                     pointBackgroundColor: colors[idx],

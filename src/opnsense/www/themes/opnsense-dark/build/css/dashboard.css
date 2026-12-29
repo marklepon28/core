@@ -1,5 +1,18 @@
 :root {
-  --chart-js-font-color: #ECECEC;
+  --chart-js-font-color: #E2E8F0;
+  --chart-js-border-color: rgba(148, 163, 184, 0.14);
+  --chart-js-background-color: #06B6D4;
+  --heimdall-chart-primary: #22D3EE;
+  --heimdall-chart-primary-deep: #06B6D4;
+  --heimdall-chart-secondary: #D4AF37;
+  --heimdall-chart-track: #1E293B;
+  --heimdall-chart-grid: rgba(148, 163, 184, 0.14);
+  --heimdall-chart-surface: #101218;
+  --heimdall-chart-cpu-intr: #3B82F6;
+  --heimdall-chart-cpu-sys: #06B6D4;
+  --heimdall-chart-pass: #10B981;
+  --heimdall-chart-block: #EF4444;
+  --heimdall-chart-muted: #94A3B8;
 }
 
 .ui-resizable-handle {

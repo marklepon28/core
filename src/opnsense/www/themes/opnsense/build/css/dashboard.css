@@ -1,5 +1,18 @@
 :root {
-  --chart-js-font-color: map-get($colors, text-color);
+  --chart-js-font-color: #334155;
+  --chart-js-border-color: rgba(15, 23, 42, 0.08);
+  --chart-js-background-color: #0891B2;
+  --heimdall-chart-primary: #0891B2;
+  --heimdall-chart-primary-deep: #0E7490;
+  --heimdall-chart-secondary: #D4AF37;
+  --heimdall-chart-track: #E2E8F0;
+  --heimdall-chart-grid: rgba(15, 23, 42, 0.08);
+  --heimdall-chart-surface: #FFFFFF;
+  --heimdall-chart-cpu-intr: #3B82F6;
+  --heimdall-chart-cpu-sys: #0E7490;
+  --heimdall-chart-pass: #10B981;
+  --heimdall-chart-block: #EF4444;
+  --heimdall-chart-muted: #64748B;
 }
 
 .ui-resizable-handle {

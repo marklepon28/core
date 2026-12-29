@@ -34,9 +34,6 @@ export default class Firewall extends BaseTableWidget {
         this.rotation = 5;
         this.configurable = true;
         this.colorScheme = 'contrast';
-        // Map actions to Classic10 color indices: red=block, green=pass, blue=rdr/nat/binat, gray=unknown
-        this.actionColorIndex = { block: 3, pass: 2, rdr: 0, nat: 0, binat: 0 };
-        this.defaultColorIndex = 7;
     }
 
     _shadeColor(hex, factor) {
@@ -51,16 +48,15 @@ export default class Firewall extends BaseTableWidget {
     }
 
     _getColor(action, rid, index = null) {
-        let colors = Chart.colorschemes.tableau.Classic10;
+        const palette = this._getChartPalette();
         if (this.colorScheme === 'semantic') {
-            let idx = this.actionColorIndex[action] ?? this.defaultColorIndex;
-            let base = colors[idx];
+            let base = palette.firewallActions[action] ?? palette.firewallActions.default;
             let hash = parseInt(rid.slice(0, 8), 16);
             let factor = ((hash % 10) - 5) * 0.08;
             return this._shadeColor(base, factor);
         }
         const i = index ?? this.chart.data.datasets[0].rids.length;
-        return colors[i % colors.length];
+        return palette.series[i % palette.series.length];
     }
 
     async getWidgetOptions() {
@@ -81,7 +77,6 @@ export default class Firewall extends BaseTableWidget {
         this.colorScheme = options.colorscheme;
 
         if (this.chart) {
-            let palette = Chart.colorschemes.tableau.Classic10;
             let rids = this.chart.data.datasets[0].rids;
             let colors = this.chart.data.datasets[0].backgroundColor;
             let actions = this.chart.data.datasets[0].actions;
@@ -247,6 +242,7 @@ export default class Firewall extends BaseTableWidget {
 
         super.openEventSource('/api/diagnostics/firewall/stream_log', this._onMessage.bind(this));
 
+        const palette = this._getChartPalette();
         let context = document.getElementById('fw-chart').getContext('2d');
         let chartConfig = {
             type: 'doughnut',
@@ -258,6 +254,8 @@ export default class Firewall extends BaseTableWidget {
                         rids: [],
                         actions: [],
                         backgroundColor: [],
+                        borderColor: palette.surface,
+                        borderWidth: 2,
                     }
                 ]
             },
@@ -329,6 +327,7 @@ export default class Firewall extends BaseTableWidget {
 
                             chart.clear();
                             ctx.save();
+                            ctx.fillStyle = Chart.defaults.color;
                             ctx.textAlign = 'center';
                             ctx.textBaseline = 'middle';
                             ctx.fillText(this.translations.nodata + '...', width / 2, height / 2);

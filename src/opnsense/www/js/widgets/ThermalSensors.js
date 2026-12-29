@@ -48,6 +48,7 @@ export default class ThermalSensors extends BaseWidget {
     }
 
     async onMarkupRendered() {
+        const palette = this._getChartPalette();
         let context = document.getElementById(`${this.id}-chart`).getContext("2d");
 
         const data = {
@@ -82,7 +83,7 @@ export default class ThermalSensors extends BaseWidget {
                 {
                     categoryPercentage: 1.0,
                     data: [],
-                    backgroundColor: ['#E5E5E5'],
+                    backgroundColor: [palette.track],
                     borderRadius: 20,
                     barPercentage: 0.5,
                     borderWidth: 1,

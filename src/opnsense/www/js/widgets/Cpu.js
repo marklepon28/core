@@ -32,7 +32,9 @@ export default class Cpu extends BaseWidget {
         this.graphs = ['total', 'intr', 'user', 'sys'];
     }
 
-    _createChart(selector, timeSeries) {
+    _createChart(selector, timeSeries, graph = 'total') {
+        const palette = this._getChartPalette();
+        const strokeColor = palette.cpuSeries[graph] ?? palette.primary;
         let smoothie = new SmoothieChart({
             responsive: true,
             millisPerPixel:50,
@@ -43,7 +45,7 @@ export default class Cpu extends BaseWidget {
                 fontSize: 11
             },
             grid: {
-                strokeStyle:'rgba(119,119,119,0.12)',
+                strokeStyle: palette.grid,
                 verticalSections:4,
                 millisPerLine:1000,
                 fillStyle: 'transparent'
@@ -52,8 +54,9 @@ export default class Cpu extends BaseWidget {
 
         smoothie.streamTo(document.getElementById(selector), 1000);
         smoothie.addTimeSeries(timeSeries, {
-            lineWidth: 3,
-            strokeStyle: '#d94f00'
+            lineWidth: 2.5,
+            strokeStyle: strokeColor,
+            fillStyle: this._setAlpha(strokeColor, 0.22)
         });
     }
 
@@ -114,7 +117,7 @@ export default class Cpu extends BaseWidget {
         let ts = {};
         this.graphs.forEach((graph) => {
             let timeSeries = new TimeSeries();
-            this._createChart(`cpu-usage-${graph}`, timeSeries);
+            this._createChart(`cpu-usage-${graph}`, timeSeries, graph);
             ts[graph] = timeSeries;
 
             if (!config.graphs.includes(graph)) {

@@ -32,7 +32,8 @@ export default class Memory extends BaseGaugeWidget {
     }
 
     async onMarkupRendered() {
-        let colorMap = ['#D94F00', '#A8C49B', '#E5E5E5'];
+        const palette = this._getChartPalette();
+        let colorMap = [palette.primary, palette.secondary, palette.track];
 
         super.createGaugeChart({
             colorMap: colorMap,
