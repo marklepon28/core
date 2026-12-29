@@ -2628,8 +2628,11 @@
 /usr/local/opnsense/www/themes/opnsense/build/fonts/bootstrap/glyphicons-halflings-regular.ttf
 /usr/local/opnsense/www/themes/opnsense/build/fonts/bootstrap/glyphicons-halflings-regular.woff
 /usr/local/opnsense/www/themes/opnsense/build/images/caret.png
+/usr/local/opnsense/www/themes/opnsense/build/images/default-logo.png
 /usr/local/opnsense/www/themes/opnsense/build/images/default-logo.svg
+/usr/local/opnsense/www/themes/opnsense/build/images/favicon.ico
 /usr/local/opnsense/www/themes/opnsense/build/images/favicon.png
+/usr/local/opnsense/www/themes/opnsense/build/images/icon-logo.png
 /usr/local/opnsense/www/themes/opnsense/build/images/icon-logo.svg
 /usr/local/sbin/carp_service_status
 /usr/local/sbin/configctl
