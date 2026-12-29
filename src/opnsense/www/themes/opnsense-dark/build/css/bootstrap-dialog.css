@@ -40,7 +40,8 @@
   background-color: #B0CDDB;
 }
 .bootstrap-dialog.type-primary .modal-header {
-  background-color: #C03E14;
+  background-color: #06B6D4;
+  border-bottom: 2px solid #D4AF37;
 }
 .bootstrap-dialog.type-success .modal-header {
   background-color: #9BD275;

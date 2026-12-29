@@ -151,25 +151,26 @@
 
 .tabulator .tabulator-footer .tabulator-page {
   background-color: #fff;
-  color: #C03E14;
+  color: #0E7490;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .tabulator .tabulator-footer .tabulator-page.active {
-  background-color: #C03E14;
-  border-color: #C03E14;
+  background-color: #0E7490;
+  border-color: #0891B2;
   cursor: default;
   color: #fff;
 }
 
 .tabulator .tabulator-footer .tabulator-page:not(disabled):hover {
-  color: #7b280d;
-  background-color: #eeeeee;
-  border-color: #ddd;
+  color: #155E75;
+  background-color: #F1F5F9;
+  border-color: #0891B2;
 }
 
 .tabulator .tabulator-footer .tabulator-page:not(disabled).active:hover {
-  background-color: #C03E14;
-  border-color: #C03E14;
+  background-color: #0E7490;
+  border-color: #0891B2;
   color: #fff;
   cursor: default;
 }
